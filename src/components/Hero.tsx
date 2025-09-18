@@ -1,0 +1,34 @@
+import React from 'react'
+import { socialLinks } from '../lib/constants'
+
+const Hero = () => {
+  return (
+    <section id='hero' className='min-h-screen flex flex-col lg:flex-row justify-between items-center w-full bg-[url(/herobg.webp)] bg-cover bg-center px-5 md:px-10 lg:px-20 pt-28 md:pt-32 lg:pt-40 pb-10 md:pb-16 lg:pb-20'>
+      <div className='flex flex-col gap-5 max-w-xl pt-6 text-center lg:text-left'>
+        <span className='text-violet-400 uppercase tracking-widest text-xs md:text-sm font-semibold'>Full-Stack Developer | React & Next.js Enthusiast</span>
+        <h1 className='text-3xl md:text-4xl lg:text-6xl font-semibold leading-snug md:leading-tight'>
+          Turning ideas into scalable, beautiful 
+          <span className='text-violet-500'> digital products</span>
+        </h1>
+        <p className='text-sm md:text-base lg:text-lg text-gray-300'>Hi, I’m Mohamed — a developer passionate about building apps that blend clean code with elegant design.</p>
+
+        <ul className='flex justify-center lg:justify-start gap-4'>
+          {socialLinks.map((link) => (
+            <li key={link.name}>
+              <a href={link.href}>
+                <img src={link.icon} alt={link.name} className='w-8 md:w-10 hover:scale-110 transition-all duration-200' loading='lazy'/>
+              </a>
+            </li>
+          ))}
+        </ul>
+        
+        <a href="#projects"><button className='w-40 md:w-56 bg-violet-600 text-white py-2 px-4 rounded-lg hover:bg-violet-700 hover:scale-105 transition-all duration-300 cursor-pointer mt-5 mx-auto lg:mx-0'>View My Work</button></a>
+      </div>
+      <div className='flex justify-center lg:justify-end mt-10 lg:mb-0'>
+        <img src="/stack-ulistation.webp" alt="stack" className='w-70 md:w-80 lg:w-[32rem] opacity-70 hover:opacity-100 transition-all duration-300 rotate-[-10deg] md:rotate-[-15deg] lg:rotate-[-20deg] hover:rotate-0' loading='lazy'/>
+      </div>
+    </section>
+  )
+}
+
+export default Hero
